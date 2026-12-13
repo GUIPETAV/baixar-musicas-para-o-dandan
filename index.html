@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baixar músicas para o Dandan</title>
+  <meta name="description" content="Instrutor de Tecnologia da Informação no Senac Serra, desenvolvedor fullstack e pesquisador em acessibilidade digital e IA na educação.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="logo" href="#inicio">Baixar músicas para o Dandan</a>
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#atuacao">Atuação</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button id="tema" aria-label="Alternar tema claro/escuro">◐</button>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <p class="ola">Olá, eu sou</p>
+      <h1>Guilherme Peterlini Tavares</h1>
+      <p class="sub">Instrutor de TI, desenvolvedor fullstack e pesquisador em IA e acessibilidade na educação.</p>
+      <div class="botoes">
+        <a class="btn" href="#projetos">Ver projetos</a>
+        <a class="btn sec" href="https://github.com/GUIPETAV" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <h2>Sobre</h2>
+      <p>Sou instrutor da área de TI no <strong>Senac Serra</strong> (Espírito Santo), onde leciono Desenvolvimento de Sistemas, Redes de Computadores e informática básica. Também atuo como desenvolvedor fullstack e como treinador das Competições Senac nas modalidades de Desenvolvimento de Sistemas e Aplicações Web e Mobile.</p>
+      <p>Tenho experiência em inovação, gestão de TI e uso de IA na educação, incluindo a criação de conteúdos como professor conteudista e a construção de projetos pedagógicos de curso. Faço pós-graduação em Educação Profissional e Tecnológica (EPT) no Ifes/Cefor.</p>
+    </section>
+
+    <section id="atuacao">
+      <h2>Atuação</h2>
+      <div class="grade">
+        <article class="card">
+          <h3>Ensino</h3>
+          <p>Aulas práticas de lógica, programação, redes e desenvolvimento web, com foco em projetos reais e competições.</p>
+        </article>
+        <article class="card">
+          <h3>Desenvolvimento</h3>
+          <p>Aplicações fullstack, ferramentas educacionais interativas e automações com IA.</p>
+        </article>
+        <article class="card">
+          <h3>Pesquisa</h3>
+          <p>Projeto financiado pela FAPES (BPIG) sobre acessibilidade digital, IA e inovação aplicadas à educação.</p>
+        </article>
+        <article class="card">
+          <h3>IA aplicada</h3>
+          <p>Cursos e oficinas sobre IA generativa, agentes, skills e mídias criativas com ferramentas gratuitas.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projetos">
+      <h2>Projetos</h2>
+      <ul class="lista">
+        <li><strong>Avaliador de Prompts</strong><span>Plataforma para alunos de desenvolvimento de sistemas treinarem e avaliarem prompts.</span></li>
+        <li><strong>Visualizador de algoritmos</strong><span>Página interativa, passo a passo, para explicar ordenação e busca em sala de aula.</span></li>
+        <li><strong>Ícones Cisco para diagramas (MCP)</strong><span>Skill e servidor MCP para montar topologias de rede com ícones oficiais.</span></li>
+        <li><strong>VPN da Democracia</strong><span>Projeto open source de VPN que bloqueia bets e dá acesso a conteúdo censurado.</span></li>
+      </ul>
+      <p class="nota">Mais código no <a href="https://github.com/GUIPETAV" target="_blank" rel="noopener">meu GitHub</a>.</p>
+    </section>
+
+    <section id="contato">
+      <h2>Contato</h2>
+      <p>Quer conversar sobre ensino, tecnologia ou parcerias? Me encontre no GitHub.</p>
+      <a class="btn" href="https://github.com/GUIPETAV" target="_blank" rel="noopener">github.com/GUIPETAV</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="ano"></span> Guilherme Peterlini Tavares</p>
+  </footer>
+
+  <script>
+    document.getElementById('ano').textContent = new Date().getFullYear();
+    const raiz = document.documentElement;
+    let salvo = null;
+    try { salvo = localStorage.getItem('tema'); } catch (e) {}
+    if (salvo) raiz.dataset.tema = salvo;
+    document.getElementById('tema').addEventListener('click', () => {
+      const atual = raiz.dataset.tema ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro');
+      const novo = atual === 'escuro' ? 'claro' : 'escuro';
+      raiz.dataset.tema = novo;
+      try { localStorage.setItem('tema', novo); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
