@@ -4,95 +4,42 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Baixar músicas para o Dandan</title>
-  <meta name="description" content="Instrutor de Tecnologia da Informação no Senac Serra, desenvolvedor fullstack e pesquisador em acessibilidade digital e IA na educação.">
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Programa simples para baixar músicas em MP3 para o Dandan.">
+  <style>
+    body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff7e6;color:#2b2b2b;margin:0;line-height:1.6}
+    main{max-width:680px;margin:0 auto;padding:3rem 1.2rem}
+    h1{font-size:2.2rem;margin:0 0 .4rem} .sub{color:#666;font-size:1.15rem;margin-bottom:2rem}
+    ol{padding-left:1.2rem} li{margin-bottom:1rem}
+    code{background:#fff;border:1px solid #e6d9bd;border-radius:6px;padding:.1rem .4rem}
+    pre{background:#fff;border:1px solid #e6d9bd;border-radius:10px;padding:.8rem 1rem;overflow:auto}
+    .btn{display:inline-block;background:#ff8a00;color:#fff;font-weight:700;text-decoration:none;padding:.8rem 1.4rem;border-radius:12px}
+    .aviso{background:#fff;border-left:4px solid #ff8a00;padding:.8rem 1rem;border-radius:8px;margin-top:2rem;color:#555}
+    a{color:#c25e00}
+  </style>
 </head>
 <body>
-  <header class="topo">
-    <a class="logo" href="#inicio">Baixar músicas para o Dandan</a>
-    <nav>
-      <a href="#sobre">Sobre</a>
-      <a href="#atuacao">Atuação</a>
-      <a href="#projetos">Projetos</a>
-      <a href="#contato">Contato</a>
-    </nav>
-    <button id="tema" aria-label="Alternar tema claro/escuro">◐</button>
-  </header>
+<main>
+  <h1>🎵 Baixar músicas para o Dandan</h1>
+  <p class="sub">Um programa simples: cola o link, clica em baixar e o MP3 vai para uma pasta no computador.</p>
 
-  <main>
-    <section id="inicio" class="hero">
-      <p class="ola">Olá, eu sou</p>
-      <h1>Guilherme Peterlini Tavares</h1>
-      <p class="sub">Instrutor de TI, desenvolvedor fullstack e pesquisador em IA e acessibilidade na educação.</p>
-      <div class="botoes">
-        <a class="btn" href="#projetos">Ver projetos</a>
-        <a class="btn sec" href="https://github.com/GUIPETAV" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </section>
+  <p><a class="btn" href="https://github.com/GUIPETAV/baixar-musicas-para-o-dandan/archive/refs/heads/main.zip">Baixar o programa (.zip)</a></p>
 
-    <section id="sobre">
-      <h2>Sobre</h2>
-      <p>Sou instrutor da área de TI no <strong>Senac Serra</strong> (Espírito Santo), onde leciono Desenvolvimento de Sistemas, Redes de Computadores e informática básica. Também atuo como desenvolvedor fullstack e como treinador das Competições Senac nas modalidades de Desenvolvimento de Sistemas e Aplicações Web e Mobile.</p>
-      <p>Tenho experiência em inovação, gestão de TI e uso de IA na educação, incluindo a criação de conteúdos como professor conteudista e a construção de projetos pedagógicos de curso. Faço pós-graduação em Educação Profissional e Tecnológica (EPT) no Ifes/Cefor.</p>
-    </section>
+  <h2>Como usar</h2>
+  <ol>
+    <li>Instale o <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> (no Windows, marque “Add Python to PATH”) e o <strong>ffmpeg</strong>:
+<pre>winget install ffmpeg      # Windows
+brew install ffmpeg        # macOS
+sudo apt install ffmpeg    # Linux</pre></li>
+    <li>Descompacte o .zip, abra um terminal dentro da pasta e rode:
+<pre>pip install -r requirements.txt
+python app.py</pre></li>
+    <li>O navegador abre sozinho em <code>http://localhost:8765</code>. Cole o link do vídeo e clique em <strong>Baixar MP3</strong>.</li>
+    <li>As músicas ficam na pasta <code>Músicas do Dandan</code>, dentro da sua pasta Música.</li>
+  </ol>
 
-    <section id="atuacao">
-      <h2>Atuação</h2>
-      <div class="grade">
-        <article class="card">
-          <h3>Ensino</h3>
-          <p>Aulas práticas de lógica, programação, redes e desenvolvimento web, com foco em projetos reais e competições.</p>
-        </article>
-        <article class="card">
-          <h3>Desenvolvimento</h3>
-          <p>Aplicações fullstack, ferramentas educacionais interativas e automações com IA.</p>
-        </article>
-        <article class="card">
-          <h3>Pesquisa</h3>
-          <p>Projeto financiado pela FAPES (BPIG) sobre acessibilidade digital, IA e inovação aplicadas à educação.</p>
-        </article>
-        <article class="card">
-          <h3>IA aplicada</h3>
-          <p>Cursos e oficinas sobre IA generativa, agentes, skills e mídias criativas com ferramentas gratuitas.</p>
-        </article>
-      </div>
-    </section>
+  <p>Para usar de novo outro dia, é só repetir o <code>python app.py</code>.</p>
 
-    <section id="projetos">
-      <h2>Projetos</h2>
-      <ul class="lista">
-        <li><strong>Avaliador de Prompts</strong><span>Plataforma para alunos de desenvolvimento de sistemas treinarem e avaliarem prompts.</span></li>
-        <li><strong>Visualizador de algoritmos</strong><span>Página interativa, passo a passo, para explicar ordenação e busca em sala de aula.</span></li>
-        <li><strong>Ícones Cisco para diagramas (MCP)</strong><span>Skill e servidor MCP para montar topologias de rede com ícones oficiais.</span></li>
-        <li><strong>VPN da Democracia</strong><span>Projeto open source de VPN que bloqueia bets e dá acesso a conteúdo censurado.</span></li>
-      </ul>
-      <p class="nota">Mais código no <a href="https://github.com/GUIPETAV" target="_blank" rel="noopener">meu GitHub</a>.</p>
-    </section>
-
-    <section id="contato">
-      <h2>Contato</h2>
-      <p>Quer conversar sobre ensino, tecnologia ou parcerias? Me encontre no GitHub.</p>
-      <a class="btn" href="https://github.com/GUIPETAV" target="_blank" rel="noopener">github.com/GUIPETAV</a>
-    </section>
-  </main>
-
-  <footer>
-    <p>© <span id="ano"></span> Guilherme Peterlini Tavares</p>
-  </footer>
-
-  <script>
-    document.getElementById('ano').textContent = new Date().getFullYear();
-    const raiz = document.documentElement;
-    let salvo = null;
-    try { salvo = localStorage.getItem('tema'); } catch (e) {}
-    if (salvo) raiz.dataset.tema = salvo;
-    document.getElementById('tema').addEventListener('click', () => {
-      const atual = raiz.dataset.tema ||
-        (matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro');
-      const novo = atual === 'escuro' ? 'claro' : 'escuro';
-      raiz.dataset.tema = novo;
-      try { localStorage.setItem('tema', novo); } catch (e) {}
-    });
-  </script>
+  <p class="aviso">Este site é só uma página de instruções: o download acontece no seu computador, e o programa só aceita conexões dele mesmo. Baixe apenas músicas que você tem direito de baixar (suas, de licença livre ou autorizadas), porque os termos do YouTube e os direitos autorais restringem o download de conteúdo de terceiros.</p>
+</main>
 </body>
 </html>
